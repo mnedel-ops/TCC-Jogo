@@ -5,8 +5,6 @@
 **Commit identificado na indexação do repositório:** `ac112fe8094e117201e857bd6a93d7ad74999f22`  
 **Engine declarada no GDD existente:** Godot 4.6, renderer GL Compatibility e física Jolt.
 
-> Este documento registra o comportamento encontrado no código consultado. A existência de uma regra em um arquivo não comprova, por si só, que todo o fluxo esteja validado visualmente em uma partida. Os estados abaixo distinguem implementação de integração e de funcionalidades ainda planejadas.
-
 ## Legenda de status
 
 - **[OK]** Implementado no código consultado.
@@ -59,8 +57,8 @@ A proposta combina exploração, captura, treinamento, combate por turnos e expe
 
 A direção visual utiliza modelos 3D low-poly com referências estéticas à era PSX e a jogos como *Digimon World*. A trilha sonora deve acompanhar o tom de aventura.
 
-- **Visual 3D low-poly:** [OK] identificado no projeto.
-- **Áudio:** [Pendente de verificação] não foi possível confirmar o estado de implementação dos recursos sonoros apenas pelos scripts consultados.
+- **Visual 3D low-poly:** [Pendente] não implementado.
+- **Áudio:** [Pendente] não implementado.
 
 ### 1.3 Objetivos do jogador
 
@@ -335,8 +333,6 @@ O documento anterior apresenta seis elementos de referência:
 
 Os valores detalhados de massa, eletronegatividade, estados de oxidação, propriedades térmicas e atributos-base devem permanecer associados às fichas individuais e ser revisados com fontes químicas confiáveis.
 
-**Inconsistência documental a resolver:** a versão anterior do GDD afirma que seis elementos estão documentados, mas a seção de espécies disponíveis descreve três espécies placeholder e uma espécie de debug. A quantidade de fichas documentadas não deve ser confundida com a quantidade de espécies efetivamente configuradas e selecionáveis no jogo.
-
 ---
 
 ## 8. Temperatura e estados físicos
@@ -380,8 +376,6 @@ As transições implementadas provocam dano calculado sobre o HP máximo:
 | Líquido → Sólido (solidificação) | 10% | +1 × nível |
 
 A mudança de estado pode percorrer mais de uma transição em um único aquecimento ou resfriamento, aplicando o dano de cada etapa atravessada.
-
-**Não implementado no comportamento consultado:** bônus ou penalidades diretas de Ataque, Defesa, Velocidade ou outros atributos por estado físico. O efeito atual é térmico e relacionado ao dano de transição.
 
 ### 8.3 Temperatura dos Compostos — [Parcial]
 
@@ -450,8 +444,6 @@ Efeito atual:
 - +8 na energia máxima de cada participante;
 - +8 na energia atual de cada participante.
 
-**Divergência:** o design anterior previa bônus em todos os atributos. O código aplica o bônus somente a HP e energia.
-
 ### 9.2 Compostos iônicos e covalentes — [Parcial]
 
 `CompoundRules` classifica as combinações e calcula a composição química. A estação de alquimia aceita grupos de dois a quatro Alchemons.
@@ -490,7 +482,6 @@ X_{\text{transferido}} =
 
 O código aplica essa transferência a HP máximo, HP atual, energia máxima e energia atual. Ao desfazer o vínculo, os valores transferidos são removidos do ativo.
 
-**Importante:** a fórmula variável de transferência por eletronegatividade e carga do cátion, discutida anteriormente no projeto, não está implementada no código consultado. O arquivo `composto_alpha.patch` não deve ser tratado como funcionalidade integrada enquanto não estiver aplicado e confirmado na branch principal.
 
 ### 9.5 Liberação dos participantes — [Parcial]
 
@@ -618,7 +609,7 @@ O resultado possui mínimo de 1 ponto de experiência.
 
 A implementação atual concede a experiência aos participantes vivos do lado responsável pela derrota do alvo, não apenas à criatura que executou o golpe final. Isso inclui os membros vivos da equipe do jogador e, conforme o lado que realizou a ação, os participantes vivos da equipe adversária.
 
-### 12.4 Efeitos do avanço de nível — [OK]/[Parcial]
+### 12.4 Efeitos do avanço de nível — [OK]
 
 O avanço recalcula Ataque, Defesa e Velocidade, aumenta o HP máximo e a energia máxima e aciona o sistema de aprendizado de ataques.
 
@@ -627,7 +618,7 @@ O aumento de HP máximo também é acrescentado ao HP atual quando a criatura es
 
 ### 12.5 Insígnias e obediência — [Parcial]
 
-A estrutura de insígnias existe, e o NPC líder do ginásio Metal concede a Insígnia do Metal. A implementação de regras de obediência por nível e quantidade de insígnias não foi identificada.
+A estrutura de insígnias existe, e o NPC líder do ginásio Metal concede a Insígnia do Metal. A implementação de regras de obediência por nível e quantidade de insígnias não foi implementada.
 
 ## 13. Economia e itens
 
@@ -667,8 +658,6 @@ O jogador pode adquirir e vender itens por meio de NPCs lojistas.
 | Venda | O lojista paga metade do valor cadastrado, com arredondamento para baixo. |
 | Itens sem valor comercial | Itens com valor igual ou inferior a zero não podem ser negociados. |
 
-Os preços individuais dos novos itens devem ser definidos durante o balanceamento econômico.  registrava apenas itens genéricos e métodos de captura provisórios.
-
 ---
 
 ## 14. PC e armazenamento de criaturas
@@ -679,9 +668,6 @@ O PC permite acessar páginas de alquimia, armazenamento e saída.
 - **Armazenamento:** transfere instâncias entre equipe e armazenamento, preservando UID e dados individuais.
 - **Alquimia:** seleciona participantes para formar Misturas ou Compostos, conforme as regras químicas.
 
-**Limitações:** o armazenamento é uma lista, não um sistema completo de caixas. A organização prevista originalmente em caixas e a troca de ataques por meio do PC ainda precisam ser verificadas ou implementadas.
-
----
 
 ## 15. NPCs e diálogos
 
@@ -698,15 +684,9 @@ A persistência do estado de NPC derrotado utiliza identificadores estáveis ass
 
 ---
 
-## 16. Cura e hospital
-
-### 16.1 Enfermeiro — [OK]
-
+## 16. Enfermeiro
 O NPC Enfermeiro solicita confirmação, aguarda o tempo configurado e executa a cura da equipe. O sistema restaura HP e energia das criaturas.
 
-### 16.2 Hospital — [Pendente]
-
-Não foi identificada uma cena de hospital independente, o rastreamento de último hospital ou o teletransporte automático para esse local após a derrota.
 
 ---
 
@@ -837,8 +817,6 @@ O estado transitório de combate não deve sobrescrever atributos permanentes co
 
 O repositório contém testes automatizados GdUnit4 para regras de combate, crescimento, captura, persistência, vínculos e outros sistemas.
 
-**Inconsistência da documentação:** o GDD anterior informa 76 testes, enquanto `docs/ARQUITETURA_E_TESTES.md` apresenta uma contagem diferente em seu conteúdo. Não consolidar uma quantidade definitiva sem executar a suíte completa na versão atual e atualizar os dois documentos.
-
 A cobertura automatizada não substitui a verificação integrada das cenas. Os fluxos que dependem de física, entrada do jogador, HUD, animações, sinais e troca entre exploração e combate ainda precisam de execução manual no Godot.
 
 ### 23.1 Critérios de validação
@@ -851,82 +829,6 @@ A cobertura automatizada não substitui a verificação integrada das cenas. Os 
 - aquecimento, transições térmicas, cisão e Sobrecarga;
 - aprendizado e substituição de ataques;
 - salvamento e carregamento de equipe, inventário e posição.
-
-### 23.2 Performance e builds
-
-O documento técnico existente descreve uma bateria de testes para FPS, carregamento de cenas, RAM, VRAM e integridade dos builds Windows. Os resultados quantitativos devem ser preenchidos somente após execução no ambiente-alvo. A presença de executáveis e pacotes exportados não comprova, isoladamente, desempenho ou execução correta.
-
----
-
-## 24. Divergências e decisões de projeto
-
-1. **HP:** a fórmula do código utiliza o HP-base e o ganho calculado por nível; não corresponde à fórmula de HP originalmente proposta.
-2. **Crítico:** o código usa multiplicador fixo de 1,5, em vez da fórmula variável originalmente descrita.
-3. **Erro:** a chance é global (1/6), não individual por ataque.
-4. **Temperatura global:** `arena_temperature` é atualizada, mas a rotina consultada não propaga o calor para todos os combatentes.
-5. **Temperatura individual:** o alvo atingido recebe energia térmica e pode sofrer dano ao atravessar transições de estado físico.
-6. **Compostos:** a transferência de HP e energia permanece fixa em 70%; a fórmula variável por eletronegatividade e carga ainda não está integrada.
-7. **Misturas:** o bônus atual é aplicado a HP e energia, não a todos os atributos.
-8. **Compostos de múltiplos participantes:** a lógica atual aceita grupos de até quatro Alchemons, embora versões anteriores do GDD descrevessem somente pares.
-9. **XP:** a curva atual é cúbica (N³); a recompensa é calculada pela espécie e pelo nível derrotado.
-10. **Distribuição de XP:** o código atual concede XP aos participantes vivos do lado responsável pela derrota, e não somente ao autor do golpe final.
-11. **Ataques por nível:** o sistema de desbloqueio e substituição está implementado; o GDD anterior ainda o classificava como pendente.
-12. **Captura:** a fórmula está implementada, mas os métodos permanecem categorias provisórias.
-13. **Derrota:** não há teletransporte automático para hospital.
-14. **Encontros:** a rolagem é temporal, não por passos; treinadores usam área de colisão, não cone de visão.
-15. **Obediência:** a insígnia existe, mas não há regra de desobediência identificada.
-16. **Espécies:** o número de elementos descritos no GDD não corresponde necessariamente ao número de espécies cadastradas no banco do jogo.
-17. **Testes:** a contagem informada no GDD diverge da documentação técnica e precisa de execução e reconciliação.
-
----
-
-## 25. Trabalho futuro
-
-### 25.1 Temperatura
-
-- Definir se a temperatura da arena deve aquecer todos os participantes ou permanecer apenas como indicador global.
-- Validar os valores de calor específico e o fator de escala térmica.
-- Definir se estados físicos devem modificar atributos, além do dano de transição.
-- Revisar a modelagem térmica de elementos que sublimam à pressão ambiente, como o Arsênio.
-- Validar as fórmulas de temperatura de cisão e limites de surto com testes integrados.
-
-### 25.2 Misturas e Compostos
-
-- Integrar e testar a fórmula variável de transferência de atributos, caso ela permaneça como decisão de design.
-- Definir formalmente a transferência ou preservação de energia de ação.
-- Definir o HP inicial de Compostos formados fora de combate.
-- Revisar a identificação de cátion e ânion em compostos com múltiplos participantes.
-- Testar a seleção de grupos de três e quatro Alchemons na interface.
-- Definir limites de Compostos simultâneos por combate.
-- Verificar a possibilidade de o jogador provocar a cisão de Compostos adversários por aquecimento.
-
-### 25.3 Captura
-
-- Definir os métodos físicos e químicos definitivos.
-- Estabelecer os multiplicadores e critérios pedagógicos de cada método.
-- Implementar dicas para tentativas com método incompatível, se mantidas no design.
-- Definir como capturar participantes de um Composto sem violar as regras de vínculo.
-
-### 25.4 Progressão e combate
-
-- Definir o nível máximo.
-- Completar o balanceamento dos ataques e seus níveis de desbloqueio.
-- Verificar visualmente a interface de escolha e substituição de ataques.
-- Revisar as chances globais de erro e crítico.
-- Avaliar a iniciativa por rodada ou por combate.
-
-### 25.5 Mundo e conteúdo
-
-- Criar tabelas de encontros ponderadas por região.
-- Ampliar o banco de espécies jogáveis.
-- Desenvolver ginásios, insígnias e sistema de obediência.
-- Desenvolver hospital e retorno após derrota.
-- Desenvolver Super Liga, criaturas raras e elementos artificiais.
-- Implementar corrida e atalhos de salvamento/carregamento, se mantidos no escopo.
-
-### 25.6 Validação
-
-- Executar a suíte completa GdUnit4 e reconciliar a contagem de testes.
 - Executar os fluxos manuais de integração no Godot.
 - Medir FPS, carregamento, RAM e VRAM em builds de distribuição.
 - Registrar versão do engine, sistema operacional, hardware, commit e data dos testes.
