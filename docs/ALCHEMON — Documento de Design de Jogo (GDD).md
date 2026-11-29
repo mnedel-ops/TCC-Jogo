@@ -234,33 +234,33 @@ Os atributos-base dos Alchemons estabelecem correspondências entre parâmetros 
 
 | Atributo no Jogo | Equivalência Química | Conceito Químico Representado |
 |---|---|---|
-| **HP Base** | **Entalpia Molar de Atomização (\(\Delta H^\circ_{at}\))** / **Energia de Coesão** | Quantidade de energia necessária para romper a rede cristalina/covalente e separar 1 mol da substância em átomos gasosos isolados. |
-| **Ataque Base** | **Índice de Reatividade Química (\(R_{quim}\))** | Avidez do elemento em transformar sua estrutura eletrônica — dada pela **Afinidade Eletrônica** em ametais ou pelo inverso da **Energia de Ionização** em metais. |
-| **Defesa Base** | **Primeira Energia de Ionização (\(I_1\))** | Quantidade mínima de energia necessária para remover o elétron de valência mais externo de um átomo neutro no estado gasoso. |
-| **Velocidade Base** | **Fator Cinético-Eletrônico (\(K_{cin} = \frac{\chi}{\sqrt{M}}\))** | Razão entre a **Eletronegatividade de Pauling** (\(\chi\), rapidez de atração eletrônica) e a raiz da **Massa Atômica** (\(M\), inércia cinética). |
+| **HP Base** | **Entalpia Molar de Atomização ($\Delta H^\circ_{at}$)** / **Energia de Coesão** | Quantidade de energia necessária para romper a rede cristalina/covalente e separar 1 mol da substância em átomos gasosos isolados. |
+| **Ataque Base** | **Índice de Reatividade Química ($R_{quim}$)** | Avidez do elemento em transformar sua estrutura eletrônica — dada pela **Afinidade Eletrônica** em ametais ou pelo inverso da **Energia de Ionização** em metais. |
+| **Defesa Base** | **Primeira Energia de Ionização ($I_1$)** | Quantidade mínima de energia necessária para remover o elétron de valência mais externo de um átomo neutro no estado gasoso. |
+| **Velocidade Base** | **Fator Cinético-Eletrônico ($K_{cin} = \frac{\chi}{\sqrt{M}}$)** | Razão entre a **Eletronegatividade de Pauling** ($\chi$, rapidez de atração eletrônica) e a raiz da **Massa Atômica** ($M$, inércia cinética). |
 | **Energia de Ação (EV)** | **Elétrons na Camada de Valência** | Número de elétrons presentes no nível energético ocupado mais externo do átomo, responsáveis diretos pelas ligações e reações. |
 
 #### Detalhamento dos conceitos químicos
 
-1. **HP Base → Entalpia Molar de Atomização (\(\Delta H^\circ_{at}\))**
+1. **HP Base → Entalpia Molar de Atomização ($\Delta H^\circ_{at}$)**
    - **No jogo:** mede o reservatório de integridade física e a resistência do Alchemon a ser nocauteado ou desestruturado por ataques na arena.
    - **Conceito químico:** a entalpia de atomização quantifica a variação de energia necessária para separar completamente 1 mol de uma substância em seu estado padrão em átomos gasosos neutros e isolados. Elementos com forte coesão reticular metálica ou redes de ligações covalentes estendidas exigem grande aporte energético para quebrar sua estrutura, resultando em um **HP elevado**.
 
-2. **Ataque Base → Índice de Reatividade Química (\(R_{quim}\))**
+2. **Ataque Base → Índice de Reatividade Química ($R_{quim}$)**
    - **No jogo:** define o potencial de causar dano direto e forçar transformações bruscas de estado no oponente.
    - **Conceito químico:** a reatividade reflete a tendência espontânea do átomo de alterar sua configuração eletrônica para atingir maior estabilidade. Em ametais, é impulsionada pela **Afinidade Eletrônica** (energia liberada ao capturar um elétron no estado gasoso); em metais, pela facilidade de oxidar e doar elétrons (baixa energia de ionização).
 
-3. **Defesa Base → Primeira Energia de Ionização (\(I_1\))**
+3. **Defesa Base → Primeira Energia de Ionização ($I_1$)**
    - **No jogo:** suprime o dano sofrido e protege contra a remoção forçada de carga ou indução de efeitos de status.
-   - **Conceito químico:** é a quantidade de energia necessária para remover o elétron menos fortemente preso ao núcleo de um átomo isolado no estado gasoso. Elementos com elevada \(I_1\) (como os gases nobres) mantêm seus elétrons fortemente atraídos e resistem a perturbações externas, garantindo uma **Defesa elevada**.
+   - **Conceito químico:** é a quantidade de energia necessária para remover o elétron menos fortemente preso ao núcleo de um átomo isolado no estado gasoso. Elementos com elevada $I_1$ (como os gases nobres) mantêm seus elétrons fortemente atraídos e resistem a perturbações externas, garantindo uma **Defesa elevada**.
 
-4. **Velocidade Base → Fator Cinético-Eletrônico (\(K_{cin} = \frac{\chi}{\sqrt{M}}\))**
+4. **Velocidade Base → Fator Cinético-Eletrônico ($K_{cin} = \frac{\chi}{\sqrt{M}}$)**
    - **No jogo:** determina a prioridade de iniciativa na rodada e amplia a taxa de esquiva passiva da criatura.
-   - **Conceito químico:** integra a **Eletronegatividade** (capacidade de atrair densidade eletrônica em uma ligação) com o princípio da Teoria Cinética dos Gases e da efusão de Graham, no qual a velocidade de dispersão molecular é inversamente proporcional à raiz da **Massa Atômica** (\(M\)). Átomos leves e fortemente eletronegativos (como o Hidrogênio) possuem alta mobilidade e velocidade de reação.
+   - **Conceito químico:** integra a **Eletronegatividade** (capacidade de atrair densidade eletrônica em uma ligação) com o princípio da Teoria Cinética dos Gases e da efusão de Graham, no qual a velocidade de dispersão molecular é inversamente proporcional à raiz da **Massa Atômica** ($M$). Átomos leves e fortemente eletronegativos (como o Hidrogênio) possuem alta mobilidade e velocidade de reação.
 
 5. **Energia de Ação (EV) → Elétrons na Camada de Valência**
    - **No jogo:** estabelece o teto de recursos gastos por turno para executar habilidades de combate e sustentar a fusão em Composto.
-   - **Conceito químico:** são os elétrons que ocupam a camada eletrônica principal \(n\) mais externa. Por serem os elétrons envolvidos na formação de ligações iônicas e covalentes, eles fornecem a referência conceitual para a capacidade de interação do átomo com outros elementos.
+   - **Conceito químico:** são os elétrons que ocupam a camada eletrônica principal $n$ mais externa. Por serem os elétrons envolvidos na formação de ligações iônicas e covalentes, eles fornecem a referência conceitual para a capacidade de interação do átomo com outros elementos.
 
 **Nota de implementação:** a correspondência entre Energia de Ação e elétrons de valência é conceitual. No código, o limite de energia utilizado pelo combate é armazenado no campo próprio da ficha da espécie (`energia_de_acao`); não se deve afirmar que esse limite é recalculado automaticamente a partir da contagem de elétrons de valência sem que essa integração esteja efetivamente implementada.
 
@@ -269,16 +269,16 @@ Os atributos-base dos Alchemons estabelecem correspondências entre parâmetros 
 
 Para Ataque, Defesa e Velocidade Mecânica, o código utiliza:
 
-\[
+$$
 \operatorname{Stat}(B, IV, N) =
 \left\lfloor 0{,}01(2B+IV)N \right\rfloor + 5
-\]
+$$
 
 Onde:
 
-- \(B\): atributo-base da espécie;
-- \(IV\): valor individual sorteado;
-- \(N\): nível da criatura.
+- $B$: atributo-base da espécie;
+- $IV$: valor individual sorteado;
+- $N$: nível da criatura.
 
 O IV é sorteado entre 1 e 31 na criação da instância.
 
@@ -343,22 +343,22 @@ O sistema utiliza Kelvin. A temperatura inicial da arena registrada no GDD anter
 
 Quando um ataque acerta, o código calcula um incremento térmico:
 
-\[
+$$
 \Delta T_{\text{golpe}} =
 \left(\frac{N}{10}+1\right)
 \left(\frac{P}{10}\right)
 \left(\frac{A}{100}\right)
-\]
+$$
 
-Onde \(N\) é o nível do atacante, \(P\) é o poder do golpe e \(A\) é o Ataque do atacante. O valor é decimal; não há arredondamento por `floor` nessa função.
+Onde $N$ é o nível do atacante, $P$ é o poder do golpe e $A$ é o Ataque do atacante. O valor é decimal; não há arredondamento por `floor` nessa função.
 
-O valor térmico do golpe é convertido em energia \(Q\) por um fator de escala de balanceamento. Para criaturas individuais, a variação de temperatura segue:
+O valor térmico do golpe é convertido em energia $Q$ por um fator de escala de balanceamento. Para criaturas individuais, a variação de temperatura segue:
 
-\[
+$$
 \Delta T = \frac{Q}{m \cdot c_p}
-\]
+$$
 
-Onde \(m\) é a massa atômica utilizada pelo sistema e \(c_p\) é o calor específico cadastrado.
+Onde $m$ é a massa atômica utilizada pelo sistema e $c_p$ é o calor específico cadastrado.
 
 ### 8.2 Transições de estado físico — [OK]
 
@@ -395,22 +395,22 @@ As fórmulas registradas no código são:
 
 **Ligação iônica:**
 
-\[
+$$
 T_{\text{cisão}} =
 T_{\text{ebulição do ânion}}
 + 250|\Delta E|
 + 100|Z_{\text{cátion}}|
-\]
+$$
 
 **Ligação covalente:**
 
-\[
+$$
 T_{\text{cisão}} =
 \max(T_{\text{ebulição dos participantes}})
 + 150P
-\]
+$$
 
-Onde \(\Delta E\) é a diferença de eletronegatividade, \(Z_{\text{cátion}}\) é a carga positiva de referência do cátion e \(P\) é a maior ordem de ligação compartilhada identificada no Composto.
+Onde $\Delta E$ é a diferença de eletronegatividade, $Z_{\text{cátion}}$ é a carga positiva de referência do cátion e $P$ é a maior ordem de ligação compartilhada identificada no Composto.
 
 Após a cisão:
 
@@ -473,10 +473,10 @@ Os participantes não ativos ficam inativos durante o vínculo. No caso iônico,
 
 A implementação consultada ainda utiliza uma transferência fixa de 70% do HP máximo e da energia máxima dos participantes não ativos para o participante ativo:
 
-\[
+$$
 X_{\text{transferido}} =
 \left\lfloor 0{,}70 \cdot X_{\text{participante}} \right\rfloor
-\]
+$$
 
 O código aplica essa transferência a HP máximo, HP atual, energia máxima e energia atual. Ao desfazer o vínculo, os valores transferidos são removidos do ativo.
 
@@ -534,7 +534,7 @@ A captura utiliza ferramentas que representam processos físicos e químicos de 
 
 A compatibilidade entre a ferramenta utilizada e o tipo do Alchemon determina o multiplicador aplicado à fórmula de captura.
 
-| Condição | Multiplicador atual (\(X\)) | Descrição |
+| Condição | Multiplicador atual ($X$) | Descrição |
 |---|---:|---|
 | Ferramenta compatível | 255 | Maior probabilidade de sucesso. |
 | Ferramenta incompatível | 127 | Menor probabilidade de sucesso. |
@@ -550,7 +550,7 @@ A definição dos multiplicadores definitivos e a associação entre as três fe
 
 O valor de captura aumenta conforme o HP do alvo diminui:
 
-\[
+$$
 a =
 \max\left(
 \left\lfloor
@@ -558,9 +558,9 @@ a =
 \right\rfloor,
 1
 \right)
-\]
+$$
 
-O resultado é limitado ao intervalo de 1 a 255. Quando necessário, o sistema reduz os termos para caber no limite de oito bits. A rolagem ocorre entre 0 e 254, e a captura é bem-sucedida quando o valor sorteado é menor que \(a\).
+O resultado é limitado ao intervalo de 1 a 255. Quando necessário, o sistema reduz os termos para caber no limite de oito bits. A rolagem ocorre entre 0 e 254, e a captura é bem-sucedida quando o valor sorteado é menor que $a$.
 
 ### 11.4 Preservação da instância — [OK]
 
@@ -572,17 +572,17 @@ A captura preserva a instância exata utilizada no combate, incluindo UID, IV, p
 
 ### 12.1 Curva de experiência — [OK]
 
-A experiência acumulada necessária para alcançar o nível \(N\) segue a curva cúbica:
+A experiência acumulada necessária para alcançar o nível $N$ segue a curva cúbica:
 
-\[
+$$
 XP_{\text{acumulada}}(N)=N^3
-\]
+$$
 
-O custo para avançar do nível \(N\) para \(N+1\) é:
+O custo para avançar do nível $N$ para $N+1$ é:
 
-\[
+$$
 XP_{\text{próximo}}=(N+1)^3-N^3
-\]
+$$
 
 O excedente de experiência permanece após o avanço, e uma única recompensa pode conceder múltiplos níveis.
 
@@ -590,16 +590,16 @@ O excedente de experiência permanece após o avanço, e uma única recompensa p
 
 A recompensa utiliza a fórmula:
 
-\[
+$$
 XP = \left\lfloor \frac{a \cdot b \cdot L}{10} \right\rfloor
-\]
+$$
 
 Onde:
 
-- \(a=1\) em encontros selvagens;
-- \(a=1{,}5\) em batalhas contra treinadores;
-- \(b\) é a recompensa-base de XP da espécie derrotada;
-- \(L\) é o nível da criatura derrotada.
+- $a=1$ em encontros selvagens;
+- $a=1{,}5$ em batalhas contra treinadores;
+- $b$ é a recompensa-base de XP da espécie derrotada;
+- $L$ é o nível da criatura derrotada.
 
 O resultado possui mínimo de 1 ponto de experiência.
 
