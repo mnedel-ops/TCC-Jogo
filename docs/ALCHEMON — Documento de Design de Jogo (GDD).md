@@ -270,7 +270,7 @@ Os atributos-base dos Alchemons estabelecem correspondências entre parâmetros 
 Para Ataque, Defesa e Velocidade Mecânica, o código utiliza:
 
 $$
-\operatorname{Stat}(B, IV, N) =
+\mathrm{Stat}(B, IV, N) =
 \left\lfloor 0{,}01(2B+IV)N \right\rfloor + 5
 $$
 
