@@ -360,9 +360,7 @@ O valor térmico do golpe é convertido em energia \(Q\) por um fator de escala 
 
 Onde \(m\) é a massa atômica utilizada pelo sistema e \(c_p\) é o calor específico cadastrado.
 
-**Limitação importante:** o código também atualiza `arena_temperature`, mas a rotina consultada não propaga essa temperatura global para todos os participantes. O aquecimento efetivo por golpe é aplicado ao alvo atingido. Portanto, não documentar a arena como um campo térmico que aquece automaticamente todas as criaturas.
-
-### 8.2 Transições de estado físico — [Parcial]
+### 8.2 Transições de estado físico — [OK]
 
 As criaturas individuais podem transitar entre sólido, líquido e gasoso conforme a temperatura e os pontos de fusão e ebulição da ficha.
 
