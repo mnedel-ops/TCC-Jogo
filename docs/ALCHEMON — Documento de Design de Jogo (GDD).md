@@ -638,11 +638,11 @@ Os itens são organizados conforme suas funções durante a exploração e o com
 
 | Item | Categoria | Fundamentação química | Efeito no jogo | Estado |
 |---|---|---|---|---|
-| **Cristalizador Molar** | Captura | Cristalização e separação de fases. | Permite tentar capturar Alchemons por meio de um processo de cristalização. | Planejado |
-| **Ampola Eletrofílica** | Captura | Interações entre espécies eletrofílicas e regiões ricas em elétrons. | Permite tentar capturar Alchemons do tipo Ametal. | Planejado |
-| **Célula de Eletrólise Portátil** | Captura | Reações eletroquímicas não espontâneas e transferência de elétrons. | Permite tentar capturar Alchemons do tipo Metal. | Planejado |
-| **Recarga de Valência Pequena** | Recuperação de HP | Representação da recomposição da estabilidade eletrônica na camada de valência. | Recupera 30 pontos de HP de um Alchemon. | Planejado |
-| **Recarga de Valência Grande** | Recuperação de HP | Representação da recomposição da estabilidade eletrônica na camada de valência. | Recupera 100 pontos de HP de um Alchemon. | Planejado |
+| **Cristalizador Molar** | Captura | Cristalização e separação de fases. | Permite tentar capturar Alchemons do tipo Metaloide. | OK |
+| **Ampola Eletrofílica** | Captura | Interações entre espécies eletrofílicas e regiões ricas em elétrons. | Permite tentar capturar Alchemons do tipo Ametal. | OK |
+| **Célula de Eletrólise Portátil** | Captura | Reações eletroquímicas não espontâneas e transferência de elétrons. | Permite tentar capturar Alchemons do tipo Metal. | OK |
+| **Recarga de Valência Pequena** | Recuperação de HP | Representação da recomposição da estabilidade eletrônica na camada de valência. | Recupera 30 pontos de HP de um Alchemon. | OK |
+| **Recarga de Valência Grande** | Recuperação de HP | Representação da recomposição da estabilidade eletrônica na camada de valência. | Recupera 100 pontos de HP de um Alchemon. | OK |
 
 Os itens de recuperação são consumidos após a utilização e possuem efeito limitado aos seus alvos. A Recarga de Valência restaura apenas um Alchemon, enquanto a Ponte Salina Reconstituinte beneficia simultaneamente os dois integrantes da equipe.
 
