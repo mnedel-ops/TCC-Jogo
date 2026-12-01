@@ -439,18 +439,13 @@ As fórmulas registradas no código são:
 **Ligação iônica:**
 
 $$
-T_{\text{cisão}} =
-T_{\text{ebulição do ânion}}
-+ 250|\Delta E|
-+ 100|Z_{\text{cátion}}|
+T_{\text{cisão}} = T_{\text{ebulição do ânion}} + 250|\Delta E| + 100|Z_{\text{cátion}}|
 $$
 
 **Ligação covalente:**
 
 $$
-T_{\text{cisão}} =
-\max(T_{\text{ebulição dos participantes}})
-+ 150P
+T_{\text{cisão}} = \max(T_{\text{ebulição dos participantes}}) + 150P
 $$
 
 Onde $\Delta E$ é a diferença de eletronegatividade, $Z_{\text{cátion}}$ é a carga positiva de referência do cátion e $P$ é a maior ordem de ligação compartilhada identificada no Composto.
@@ -562,20 +557,9 @@ O dano causado por ataques é calculado considerando o nível do atacante, o pod
 
 A fórmula de dano-base é:
 
-\[
-D_{\text{base}}=
-\left\lfloor
-\left(
-\frac{
-\left(\frac{2N}{5}+2\right)
-\cdot P
-\cdot \frac{A}{D_f}
-}{50}
-+2
-\right)
-\cdot E
-\right\rfloor
-\]
+$$
+\[ D_{\text{base}}= \left\lfloor \left( \frac{ \left(\frac{2N}{5}+2\right) \cdot P \cdot \frac{A}{D_f} }{50} +2 \right) \cdot E \right\rfloor \]
+$$
 
 Em que \(N\) representa o nível do atacante, \(P\) o poder do ataque, \(A\) o Ataque do atacante, \(D_f\) a Defesa do alvo e \(E\) a efetividade elemental.
 
