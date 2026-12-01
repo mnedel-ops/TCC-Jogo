@@ -658,12 +658,62 @@ O resultado possui mínimo de 1 ponto de experiência.
 
 A implementação atual concede a experiência aos participantes vivos do lado responsável pela derrota do alvo, não apenas à criatura que executou o golpe final. Isso inclui os membros vivos da equipe do jogador e, conforme o lado que realizou a ação, os participantes vivos da equipe adversária.
 
-### 12.4 Efeitos do avanço de nível — [OK]
+### 12.4 Progressão dos Atributos — [OK]
 
-O avanço recalcula Ataque, Defesa e Velocidade, aumenta o HP máximo e a energia máxima e aciona o sistema de aprendizado de ataques.
+A progressão dos atributos dos Alchemon é determinada pelo atributo-base da espécie, pelo valor individual (IV) da criatura e pelo seu nível. Essa abordagem permite que criaturas da mesma espécie apresentem diferenças de desempenho, mesmo quando possuem o mesmo nível.
 
-O aumento de HP máximo também é acrescentado ao HP atual quando a criatura está viva. O aumento do limite de energia não restaura automaticamente a energia atual.
+A fórmula utilizada para calcular os atributos finais é:
+$$
+\[
+A_{\text{final}} =
+\left\lfloor
+0{,}01 \cdot (2B + IV) \cdot N
+\right\rfloor + 5
+\]
+$$
 
+Onde:
+
+- \(A_{\text{final}}\): valor final do atributo utilizado durante o combate;
+- \(B\): atributo-base da espécie;
+- \(IV\): valor individual da criatura;
+- \(N\): nível atual do Alchemon;
+- \(\lfloor x \rfloor\): operação de arredondamento para baixo.
+
+### Exemplo de progressão
+
+Considerando um Alchemon com atributo-base igual a 50 e valor individual (IV) igual a 15, a fórmula pode ser simplificada para:
+$$
+\[
+A_{\text{final}} = \lfloor 1{,}15N \rfloor + 5
+\]
+$$
+
+A tabela apresenta a evolução do atributo conforme o nível da criatura:
+
+| Nível | Atributo final |
+|---:|---:|
+| 1 | 6 |
+| 10 | 16 |
+| 20 | 28 |
+| 30 | 39 |
+| 40 | 51 |
+| 50 | 62 |
+| 60 | 74 |
+| 70 | 85 |
+| 80 | 97 |
+| 90 | 108 |
+| 100 | 120 |
+
+### Relação entre atributos-base e atributos finais
+
+É importante distinguir os atributos-base dos atributos finais. Os atributos-base representam as características químicas associadas à espécie e determinam seu potencial inicial de desenvolvimento. Já os atributos finais correspondem aos valores efetivamente utilizados durante o combate, sendo influenciados pelo nível e pelos valores individuais da criatura.
+
+Dessa forma, Alchemon de uma mesma espécie podem apresentar diferenças de desempenho em razão de seus IVs, enquanto espécies distintas mantêm características próprias decorrentes de suas propriedades químicas.
+
+No exemplo utilizado para demonstrar a fórmula de dano, foram considerados Ataque e Defesa iguais a 50. Esses valores representam atributos finais de combate, e não necessariamente os atributos-base das espécies. Com atributo-base 50 e IV 15, por exemplo, uma criatura alcança aproximadamente 50 pontos de atributo no nível 40.
+
+Essa separação permite que a progressão dos Alchemon combine as propriedades químicas de cada elemento com o desenvolvimento individual das criaturas.
 
 ### 12.5 Insígnias e obediência — [Parcial]
 
