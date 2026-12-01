@@ -104,20 +104,19 @@ O jogador é um `CharacterBody3D` composto por componentes de movimentação, in
 | W/A/S/D e setas | Caminhar em oito direções | [OK] |
 | E | Interagir com itens, NPCs e estações | [OK] |
 | Tab | Abrir o menu unificado | [OK] |
-| F5 / F9 | Salvar / carregar rapidamente | [Pendente] |
-| Corrida | Deslocamento acelerado | [Pendente] |
+| F5 / F9 | Salvar / carregar rapidamente | [OK] |
 
-Os menus também aceitam navegação por teclado, confirmação, retorno e mouse em listas.
+Os menus apenas aceitam navegação por teclado.
 
 ### 3.2 Câmera
 
 A câmera mantém altura e ângulo fixos e acompanha o jogador por uma zona morta, com parâmetros de velocidade de seguimento e distância de reposicionamento. Não há controle livre de câmera pelo jogador.
 
-**Divergência:** o comportamento atual não corresponde a uma câmera rigidamente presa atrás do avatar; o seguimento utiliza zona morta.
+O comportamento atual não corresponde a uma câmera rigidamente presa atrás do avatar; o seguimento utiliza zona morta.
 
 ### 3.3 Movimentação e colisões — [OK]
 
-O jogador utiliza colisões do cenário para impedir a passagem por obstáculos. Não foi identificado sistema de pulo como ação de exploração. A gravidade permanece ativa.
+O jogador utiliza colisões do cenário para impedir a passagem por obstáculos. Não existe sistema de pulo como ação de exploração.
 
 ### 3.4 Itens e NPCs — [OK]/[Extra]
 
@@ -129,7 +128,7 @@ O jogador utiliza colisões do cenário para impedir a passagem por obstáculos.
 
 ### 3.5 Estruturas do mapa — [Parcial]
 
-Loja, cura e ginásio são representados por NPCs e pontos de interação dentro das fases. Não foram identificadas cenas independentes completas para hospital, loja ou ginásio.
+Loja, cura e ginásio são representados por NPCs e pontos de interação dentro das fases. Não foram identificadas cenas independentes completas para hospital, loja ou ginásio. 
 
 ## 3.6. Seguidores de Alchemons
 
