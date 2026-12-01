@@ -131,6 +131,20 @@ O jogador utiliza colisões do cenário para impedir a passagem por obstáculos.
 
 Loja, cura e ginásio são representados por NPCs e pontos de interação dentro das fases. Não foram identificadas cenas independentes completas para hospital, loja ou ginásio.
 
+## 3.6. Seguidores de Alchemons
+
+**Estado: Parcial**
+
+Os Alchemons integrantes da equipe podem acompanhar o personagem durante a exploração. O gerenciamento dos seguidores é realizado pelo sistema `FollowerManager`, responsável por instanciar os personagens correspondentes às criaturas da equipe e posicioná-los ao redor do jogador.
+
+O posicionamento utiliza marcadores predefinidos, permitindo que os seguidores mantenham uma formação básica durante a movimentação. A posição e a rotação dos personagens são atualizadas de maneira interpolada, evitando deslocamentos abruptos. Caso a distância entre um seguidor e sua posição esperada ultrapasse determinado limite, o sistema realiza seu reposicionamento para evitar que permaneça excessivamente distante do jogador.
+
+A atualização da equipe é integrada ao sistema de sinais do jogo. Quando ocorre uma alteração na composição do grupo, o gerenciador recebe a notificação correspondente e atualiza os seguidores presentes no cenário.
+
+Durante o combate, os seguidores deixam temporariamente suas posições de exploração e são direcionados aos marcadores específicos da arena. Após o encerramento do confronto, retornam à formação de acompanhamento.
+
+A implementação atual utiliza dois marcadores de acompanhamento, limitando a representação simultânea de seguidores a duas criaturas. O sistema não contempla, nesta versão, comandos individuais de movimentação, configuração manual de formação ou navegação autônoma avançada para contornar obstáculos.
+
 ---
 
 ## 4. Encontros e início de combate
@@ -267,7 +281,7 @@ Os atributos-base dos Alchemons estabelecem correspondências entre parâmetros 
 
 ### 7.2 Fórmulas de atributos — [Parcial]
 
-Para Ataque, Defesa e Velocidade Mecânica, o código utiliza:
+Para Vida, Ataque, Defesa e Velocidade Mecânica, o código utiliza:
 
 $$
 \mathrm{Stat}(B, IV, N) =
@@ -332,6 +346,57 @@ O documento anterior apresenta seis elementos de referência:
 | Ouro | Au | 79 | Metal de transição |
 
 Os valores detalhados de massa, eletronegatividade, estados de oxidação, propriedades térmicas e atributos-base devem permanecer associados às fichas individuais e ser revisados com fontes químicas confiáveis.
+
+## 7.6. Estrutura de dados de espécies e instâncias
+
+**Estado: Implementado**
+
+O sistema de Alchemons diferencia os dados gerais de uma espécie das informações particulares de cada criatura capturada pelo jogador.
+
+A estrutura `AlchemonSheet` representa os dados associados à espécie. Ela reúne propriedades que são compartilhadas por todas as criaturas daquela espécie, como sua identificação, características químicas, atributos-base e informações utilizadas para determinar seu comportamento no jogo.
+
+Já a estrutura `AlchemonInstance` representa uma criatura individual. Cada instância possui um identificador único (UID), que permite diferenciá-la de outras criaturas da mesma espécie e preservar sua identidade durante operações de armazenamento, transferência e combate.
+
+Entre os dados associados a uma instância estão:
+
+- Identificador único;
+- Espécie correspondente;
+- Apelido;
+- Nível;
+- Experiência acumulada;
+- Valores individuais (IVs);
+- Personalidade;
+- Pontos de vida atuais;
+- Energia atual;
+- Ataques conhecidos.
+
+Essa separação permite que diferentes criaturas da mesma espécie apresentem características individuais sem duplicar os dados gerais da espécie.
+
+Os atributos derivados são calculados a partir dos dados-base e das características individuais da instância. Dessa forma, os valores calculados não precisam ser tratados como informações permanentes independentes dos parâmetros que os originam.
+
+## 7.7. Geração e atualização dos atributos
+
+**Estado: Parcial**
+
+A geração dos atributos dos Alchemons utiliza as propriedades químicas associadas às espécies. O sistema `AlchemonStatGenerator` participa desse processo, enquanto `AlchemonSheet` disponibiliza a operação de regeneração dos atributos-base.
+
+A geração depende da disponibilidade e da validade dos dados químicos necessários. Quando as propriedades exigidas não estão disponíveis ou apresentam valores inválidos, o processo pode falhar, evitando que atributos sejam produzidos a partir de informações incompletas.
+
+Os atributos-base são utilizados posteriormente no cálculo dos valores de cada criatura, considerando também fatores individuais e de progressão, como nível e IVs.
+
+É importante distinguir a geração dos atributos-base da atualização dos atributos de uma instância. Os primeiros são derivados das características da espécie, enquanto os valores individuais dependem dos parâmetros específicos de cada criatura.
+
+A regeneração dos atributos-base não deve ser confundida com um recálculo indiscriminado durante cada turno de combate. O combate utiliza os valores resultantes dos sistemas de atributos e fórmulas, preservando a separação entre configuração da espécie, progressão individual e resolução das ações.
+
+### 7.7.1. Energia de ação e elétrons de valência
+
+A energia de ação e os elétrons de valência são informações distintas dentro do sistema.
+
+A energia de ação representa um recurso utilizado durante o combate e é armazenada como um atributo próprio da instância. Seu valor participa do controle das ações disponíveis para a criatura.
+
+Os elétrons de valência, por sua vez, representam uma propriedade química da espécie e são utilizados em regras relacionadas à química e ao comportamento de determinadas mecânicas, incluindo interações associadas à energia disponível.
+
+Portanto, os elétrons de valência não devem ser descritos como se fossem diretamente o valor máximo de energia de ação. A relação entre essas propriedades deve ser explicada conforme as fórmulas específicas implementadas para cada mecânica.
 
 ---
 
@@ -469,16 +534,17 @@ A classificação didática é uma simplificação: não substitui uma descriç�
 
 Os participantes não ativos ficam inativos durante o vínculo. No caso iônico, o metal é marcado como cátion e recebe as propriedades de proteção previstas pelo sistema de combate, incluindo não ser selecionado como alvo direto.
 
-### 9.4 Transferência de atributos — [Parcial]
+## 9.4. Transferência de atributos entre Alchemons
 
-A implementação consultada ainda utiliza uma transferência fixa de 70% do HP máximo e da energia máxima dos participantes não ativos para o participante ativo:
+**Estado: Parcial**
 
-$$
-X_{\text{transferido}} =
-\left\lfloor 0{,}70 \cdot X_{\text{participante}} \right\rfloor
-$$
+O sistema de alquimia permite realizar operações envolvendo Alchemons e compostos, incluindo a transferência de determinadas características entre criaturas participantes.
 
-O código aplica essa transferência a HP máximo, HP atual, energia máxima e energia atual. Ao desfazer o vínculo, os valores transferidos são removidos do ativo.
+Na implementação atual, a transferência de atributos considera os valores máximos e atuais de pontos de vida e energia dos Alchemons envolvidos. O cálculo utiliza uma proporção de 70% dos valores dos parceiros, conforme as regras implementadas no sistema de compostos.
+
+A transferência deve preservar a distinção entre os atributos máximos e os valores atuais dos recursos. Isso evita que o cálculo de um atributo máximo seja tratado como se fosse equivalente à quantidade de recurso disponível naquele momento.
+
+A fórmula de transferência deve ser documentada de acordo com a implementação vigente de `compound_rules.gd`. Propostas de fórmulas alternativas que considerem diferenças de eletronegatividade, carga ou outras propriedades químicas devem ser identificadas como alterações futuras, caso ainda não estejam presentes no código.
 
 
 ### 9.5 Liberação dos participantes — [Parcial]
@@ -666,6 +732,28 @@ O PC permite acessar páginas de alquimia, armazenamento e saída.
 - **Armazenamento:** transfere instâncias entre equipe e armazenamento, preservando UID e dados individuais.
 - **Alquimia:** seleciona participantes para formar Misturas ou Compostos, conforme as regras químicas.
 
+## 14.1. Identificação e persistência das criaturas
+
+**Estado: Implementado**
+
+Cada Alchemon capturado possui um identificador único (UID), utilizado para reconhecer sua instância independentemente da espécie à qual pertence.
+
+Esse identificador é importante para operações que envolvem a movimentação de criaturas entre a equipe, o armazenamento e os sistemas de combate. Dessa forma, uma criatura mantém sua identidade mesmo quando deixa de ocupar uma posição específica na equipe.
+
+A composição da equipe e o armazenamento são administrados separadamente, permitindo que o jogador mantenha criaturas capturadas sem precisar utilizá-las simultaneamente no grupo ativo.
+
+O sistema de persistência utiliza os identificadores das instâncias para recuperar os dados individuais das criaturas. Isso permite preservar informações como nível, experiência, apelido, personalidade, IVs, recursos atuais e ataques conhecidos.
+
+## 14.2. Atualização da equipe e comunicação entre sistemas
+
+**Estado: Parcial**
+
+A alteração da composição da equipe precisa ser refletida nos sistemas que dependem dela, como a interface de gerenciamento, os seguidores durante a exploração e a preparação dos combates.
+
+Para isso, o projeto utiliza sinais de comunicação, incluindo notificações de alteração da equipe. Esses eventos permitem que os sistemas interessados atualizem seus estados sem depender de chamadas diretas entre todos os componentes.
+
+O sistema de seguidores, por exemplo, utiliza essas notificações para atualizar as criaturas representadas no cenário após alterações na equipe.
+
 
 ## 15. NPCs e diálogos
 
@@ -780,6 +868,95 @@ O projeto está organizado por responsabilidade:
 - `CreatureSync` sincroniza os resultados da batalha com as instâncias persistentes por UID.
 
 O estado transitório de combate não deve sobrescrever atributos permanentes com bônus temporários de Misturas ou Compostos.
+
+## 21.2. Fluxo de dados do combate
+
+**Estado: Implementado**
+
+O combate é organizado em componentes especializados, responsáveis por controlar o fluxo da batalha, interpretar as ações escolhidas e aplicar seus resultados às criaturas envolvidas.
+
+Entre os componentes identificados estão:
+
+- `CombatSceneManager`: coordena elementos relacionados à cena de combate.
+- `CombatStateFactory`: participa da criação dos estados utilizados pelo controlador.
+- `CombatControllerStates`: organiza os estados de controle do combate.
+- `BattlePhaseMachine`: administra a progressão das fases da batalha.
+- `CombatRules`: concentra regras utilizadas na resolução das ações.
+- `CombatResultApplier`: aplica os resultados produzidos pelo combate.
+- `CreatureSync`: sincroniza os dados das criaturas envolvidas.
+
+O fluxo de combate é dividido em fases, que organizam a sequência de operações realizadas durante uma batalha:
+
+1. `ENCOUNTER_START`: inicialização do encontro.
+2. `SELECTING_ACTIONS`: seleção das ações.
+3. `RESOLVING_ACTIONS`: resolução das ações selecionadas.
+4. `END_OF_ROUND`: encerramento da rodada.
+5. `COMBAT_OVER`: encerramento do combate.
+6. `VICTORY`: estado de vitória.
+7. `DEFEAT`: estado de derrota.
+
+Essa organização permite separar a seleção das ações de sua resolução, além de estabelecer pontos específicos para a atualização dos dados das criaturas e para o encerramento do confronto.
+
+## 21.3. Separação entre dados persistentes e temporários
+
+**Estado: Implementado**
+
+O sistema de combate diferencia os dados permanentes das criaturas dos valores temporários utilizados durante uma batalha.
+
+Os dados persistentes incluem informações como nível, experiência, atributos individuais, ataques conhecidos e recursos da criatura. Esses dados precisam ser preservados após o encerramento do combate.
+
+Já os dados temporários representam alterações que existem apenas durante a resolução de uma batalha, como bônus e modificadores transitórios.
+
+O componente `CreatureSync` participa da sincronização das informações das criaturas por meio de seus identificadores únicos. Essa abordagem permite associar os resultados do combate às instâncias corretas, evitando que a atualização dependa exclusivamente da posição ocupada pela criatura na equipe.
+
+Os bônus temporários não devem ser tratados como modificações permanentes dos atributos da instância. Ao encerrar o combate, o sistema precisa preservar os dados persistentes e descartar os efeitos que pertencem exclusivamente à batalha.
+
+## 21.4. Serviços globais e comunicação entre sistemas
+
+**Estado: Implementado**
+
+O projeto utiliza serviços globais para disponibilizar funcionalidades compartilhadas entre diferentes cenas e componentes.
+
+Entre eles estão:
+
+- `GameSession`: responsável por manter informações relacionadas à sessão do jogador e integrar operações de persistência.
+- `CombatSignal`: disponibiliza sinais utilizados para comunicar alterações e eventos relacionados ao combate e à equipe.
+
+O uso de sinais permite que componentes independentes reajam a eventos relevantes sem exigir dependências diretas entre todos os sistemas envolvidos.
+
+Essa abordagem é utilizada, por exemplo, na atualização dos seguidores após alterações na equipe e na comunicação entre componentes envolvidos no fluxo de combate.
+
+## 21.5. Persistência e recuperação dos dados
+
+**Estado: Implementado**
+
+O sistema de salvamento utiliza arquivos no formato JSON, armazenados no diretório de dados do usuário do jogo.
+
+O arquivo principal de salvamento utiliza o caminho:
+
+`user://saves/slot_1.json`
+
+Entre as informações persistidas estão:
+
+- Equipe do jogador;
+- Criaturas armazenadas;
+- Vínculos entre dados e instâncias;
+- Informações do jogador;
+- Quantidade de moedas;
+- Tempo de jogo;
+- Insígnias obtidas;
+- Inventário;
+- NPCs derrotados;
+- Posição e rotação do jogador;
+- Informações relacionadas à fase atual.
+
+O processo de escrita utiliza um arquivo temporário e mecanismos de backup, reduzindo o risco de perda de dados caso ocorra uma interrupção durante a gravação.
+
+O sistema também realiza verificações dos dados recuperados e contempla a recuperação por meio de um arquivo de backup quando o salvamento principal apresenta problemas.
+
+A retomada da posição do jogador utiliza um mecanismo de consumo único, evitando que a mesma informação de posicionamento seja reaplicada indevidamente em operações posteriores.
+
+O recurso de salvamento automático está disponível, mas permanece desativado por padrão. Portanto, sua existência no código não significa que esteja necessariamente habilitado durante a execução normal do jogo.
 
 ---
 
