@@ -663,6 +663,7 @@ A implementação atual concede a experiência aos participantes vivos do lado r
 A progressão dos atributos dos Alchemon é determinada pelo atributo-base da espécie, pelo valor individual (IV) da criatura e pelo seu nível. Essa abordagem permite que criaturas da mesma espécie apresentem diferenças de desempenho, mesmo quando possuem o mesmo nível.
 
 A fórmula utilizada para calcular os atributos finais é:
+
 $$
 \[
 A_{\text{final}} =
@@ -683,6 +684,7 @@ Onde:
 ### Exemplo de progressão
 
 Considerando um Alchemon com atributo-base igual a 50 e valor individual (IV) igual a 15, a fórmula pode ser simplificada para:
+
 $$
 \[
 A_{\text{final}} = \lfloor 1{,}15N \rfloor + 5
