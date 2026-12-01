@@ -195,29 +195,8 @@ A iniciativa é calculada no início do combate; não foi identificada uma nova 
 - **Item:** utiliza itens válidos da mochila em aliados.
 - **Captura:** permite tentar capturar criaturas selvagens; não deve ser utilizada contra treinadores.
 - **Fuga:** utiliza chance fixa de sucesso de 5/6. A implementação consultada não restringe a ação a encontros selvagens.
-- **Slap:** [Extra] quando a energia de ação chega a zero, o ataque selecionado é substituído por Slap, com poder 10, custo zero e efetividade neutra. Slap não injeta energia térmica.
 
-### 5.3 Dano e efetividade — [OK]
-
-A fórmula de dano considera nível, poder do ataque, Ataque do usuário, Defesa do alvo e efetividade elemental. A Defesa utilizada no denominador possui limite mínimo de 1.
-
-Multiplicadores:
-
-| Relação | Multiplicador |
-|---|---:|
-| Super efetivo | 1,5 |
-| Resistido | 0,66 |
-| Neutro | 1,0 |
-
-### 5.4 Críticos e erros — [Parcial]
-
-- Chance global de crítico: 12,5%.
-- Multiplicador crítico atual: 1,5.
-- Chance global de erro: 1/6.
-
-As probabilidades são globais no código consultado, não configuradas individualmente por ataque. O multiplicador crítico também diverge da fórmula originalmente prevista no GDD.
-
-### 5.5 Vitória e derrota — [Parcial]
+### 5.3 Vitória e derrota — [Parcial]
 
 A tela de recompensas é exibida antes de o controle retornar à exploração.
 
@@ -577,9 +556,32 @@ Quando uma criatura alcança um nível com novo ataque disponível:
 
 A lógica de aprendizado está implementada em `AttackLearning` e é chamada durante o avanço de nível.
 
-### 10.4 Dano, crítico e erro — [Parcial]
+### 10.4. Dano, crítico e erro — [Implementado]
 
-O dano considera nível, poder, Ataque, Defesa e efetividade elemental. A chance de crítico e a chance de erro ainda são globais, e o multiplicador crítico atual é fixo em 1,5.
+O dano causado por ataques é calculado considerando o nível do atacante, o poder do golpe, o atributo de Ataque, a Defesa do alvo e a efetividade elemental. O cálculo utiliza uma fórmula baseada nesses parâmetros, na qual a Defesa reduz o dano recebido e a efetividade elemental modifica o resultado conforme a relação entre os elementos envolvidos.
+
+A fórmula de dano-base é:
+
+\[
+D_{\text{base}}=
+\left\lfloor
+\left(
+\frac{
+\left(\frac{2N}{5}+2\right)
+\cdot P
+\cdot \frac{A}{D_f}
+}{50}
++2
+\right)
+\cdot E
+\right\rfloor
+\]
+
+Em que \(N\) representa o nível do atacante, \(P\) o poder do ataque, \(A\) o Ataque do atacante, \(D_f\) a Defesa do alvo e \(E\) a efetividade elemental.
+
+Após o cálculo do dano-base, existe a possibilidade de ocorrência de um acerto crítico, com probabilidade de 12,5%. Quando ocorre, o dano é multiplicado por 1,5. A chance de erro é de aproximadamente 16,67%.
+
+Quando o atacante possui zero ou menos elétrons de valência, o ataque selecionado é substituído pelo movimento Slap, que causa 10 pontos de dano fixo e não possui custo de energia. Essa exceção não considera efetividade elemental, mas ainda permite acertos críticos.
 
 ---
 
