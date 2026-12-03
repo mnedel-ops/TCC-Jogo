@@ -517,8 +517,6 @@ Na implementação atual, a transferência de atributos considera os valores má
 
 A transferência deve preservar a distinção entre os atributos máximos e os valores atuais dos recursos. Isso evita que o cálculo de um atributo máximo seja tratado como se fosse equivalente à quantidade de recurso disponível naquele momento.
 
-A fórmula de transferência deve ser documentada de acordo com a implementação vigente de `compound_rules.gd`. Propostas de fórmulas alternativas que considerem diferenças de eletronegatividade, carga ou outras propriedades químicas devem ser identificadas como alterações futuras, caso ainda não estejam presentes no código.
-
 
 ### 9.5 Liberação dos participantes — [Parcial]
 
